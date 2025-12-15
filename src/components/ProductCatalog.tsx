@@ -111,48 +111,50 @@ export default function ProductCatalog({ onAdminAccess }: ProductCatalogProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
-      <header className="bg-white shadow-sm sticky top-0 z-10 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex items-center justify-between mb-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+      <header className="bg-white/95 backdrop-blur-sm shadow-lg sticky top-0 z-10 border-b border-slate-200/50">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+          <div className="flex items-center justify-between mb-3 sm:mb-4">
             <div>
               <h1
-                className="text-3xl font-bold text-slate-900 cursor-pointer select-none"
+                className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent cursor-pointer select-none"
                 onClick={handleTitleClick}
               >
                 Guransh Collection Panthi-Galli Pokhara
                 Whatsapp: 9806754600
               </h1>
-              <p className="text-slate-600 mt-1">Browse our collection of amazing products</p>
+              <p className="text-slate-600 mt-1 text-sm sm:text-base">Browse our collection of amazing products</p>
             </div>
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="lg:hidden flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors"
+              className="lg:hidden flex items-center gap-2 px-3 sm:px-4 py-2 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-lg hover:from-slate-800 hover:to-slate-700 transition-all shadow-lg text-sm sm:text-base"
             >
-              <Filter className="w-5 h-5" />
+              <Filter className="w-4 h-4 sm:w-5 sm:h-5" />
               Filters
             </button>
           </div>
 
-          <div className="relative">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search products..."
-              className="w-full pl-12 pr-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-transparent bg-white"
-            />
+          <div className="flex items-center gap-2 sm:gap-4">
+            <div className="relative flex-1 max-w-md">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4 sm:w-5 sm:h-5" />
+              <input
+                type="text"
+                placeholder="Search products..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 sm:pl-11 pr-3 sm:pr-4 py-2.5 sm:py-3 border border-slate-300 rounded-xl bg-slate-50/50 focus:ring-2 focus:ring-slate-900 focus:border-transparent transition-all text-sm sm:text-base shadow-sm"
+              />
+            </div>
           </div>
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-8">
           <aside
             className={`lg:w-64 ${
               showFilters ? 'block' : 'hidden lg:block'
-            } bg-white rounded-xl shadow-sm border border-slate-200 p-6 h-fit sticky top-32`}
+            } bg-white rounded-xl shadow-lg border border-slate-200/60 p-4 sm:p-6 h-fit sticky top-28 lg:top-32`}
           >
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-semibold text-slate-900">Categories</h2>
@@ -164,16 +166,16 @@ export default function ProductCatalog({ onAdminAccess }: ProductCatalogProps) {
               </button>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5 sm:space-y-2">
               <button
                 onClick={() => {
                   setSelectedCategory('all');
                   setShowFilters(false);
                 }}
-                className={`w-full text-left px-4 py-3 rounded-lg transition-all ${
+                className={`w-full text-left px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg transition-all text-sm sm:text-base font-medium ${
                   selectedCategory === 'all'
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+                    ? 'bg-gradient-to-r from-slate-900 to-slate-800 text-white shadow-md'
+                    : 'bg-slate-50 text-slate-700 hover:bg-slate-100 hover:shadow-sm'
                 }`}
               >
                 All Products
@@ -191,10 +193,10 @@ export default function ProductCatalog({ onAdminAccess }: ProductCatalogProps) {
                       setSelectedCategory(category.id);
                       setShowFilters(false);
                     }}
-                    className={`w-full text-left px-4 py-3 rounded-lg transition-all ${
+                    className={`w-full text-left px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg transition-all text-sm sm:text-base font-medium ${
                       selectedCategory === category.id
-                        ? 'bg-slate-900 text-white'
-                        : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+                        ? 'bg-gradient-to-r from-slate-900 to-slate-800 text-white shadow-md'
+                        : 'bg-slate-50 text-slate-700 hover:bg-slate-100 hover:shadow-sm'
                     }`}
                   >
                     {category.name}
@@ -249,17 +251,19 @@ export default function ProductCatalog({ onAdminAccess }: ProductCatalogProps) {
                 </div>
               </div>
             ) : filteredProducts.length === 0 && products.length === 0 ? (
-              <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-12 text-center">
-                <Package className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-slate-900 mb-2">Welcome to Guransh Store!</h3>
-                <p className="text-slate-500 text-sm mb-4">
+              <div className="bg-white rounded-xl shadow-lg border border-slate-200/60 p-6 sm:p-8 lg:p-12 text-center">
+                <div className="bg-gradient-to-br from-slate-100 to-slate-200 rounded-full w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-6 flex items-center justify-center">
+                  <Package className="w-10 h-10 sm:w-12 sm:h-12 text-slate-400" />
+                </div>
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-slate-900 mb-2 sm:mb-3">Welcome to Guransh Store!</h3>
+                <p className="text-slate-500 text-sm sm:text-base mb-4 sm:mb-6 max-w-md mx-auto">
                   This catalog is ready to use. Add some products through the admin panel to get started.
                 </p>
-                <div className="bg-slate-50 rounded-lg p-4 mb-4">
-                  <p className="text-slate-600 text-sm mb-2">
-                    <strong>First time setup:</strong>
+                <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6 max-w-md mx-auto">
+                  <p className="text-slate-600 text-sm sm:text-base mb-2 font-semibold">
+                    First time setup:
                   </p>
-                  <ol className="list-decimal list-inside space-y-1 text-slate-600 text-xs text-left">
+                  <ol className="list-decimal list-inside space-y-1 text-slate-600 text-xs sm:text-sm text-left">
                     <li>Make sure database is set up (run migrations if needed)</li>
                     <li>Click "Admin Access" below to create your admin account</li>
                     <li>Add categories and products</li>
@@ -269,12 +273,12 @@ export default function ProductCatalog({ onAdminAccess }: ProductCatalogProps) {
                 <div className="flex gap-2 justify-center">
                   <button
                     onClick={onAdminAccess}
-                    className="px-6 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors"
+                    className="px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-lg hover:from-slate-800 hover:to-slate-700 transition-all shadow-lg transform hover:scale-105 text-sm sm:text-base font-medium"
                   >
                     Admin Access
                   </button>
                 </div>
-                <p className="text-slate-400 text-xs mt-4">
+                <p className="text-slate-400 text-xs sm:text-sm mt-3 sm:mt-4">
                   Alternative: Click the "Guransh Store" title 5 times quickly
                 </p>
               </div>
@@ -296,35 +300,35 @@ export default function ProductCatalog({ onAdminAccess }: ProductCatalogProps) {
                 </button>
               </div>
             ) : (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-3 lg:gap-4">
                 {filteredProducts.map((product) => (
                   <div
                     key={product.id}
-                    className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-xl transition-all duration-300 group cursor-pointer"
+                    className="bg-white rounded-xl shadow-sm border border-slate-200/60 overflow-hidden hover:shadow-xl hover:border-slate-300 transition-all duration-300 group cursor-pointer transform hover:-translate-y-1"
                     onClick={() => setSelectedProduct(product)}
                   >
-                    <div className="aspect-square overflow-hidden bg-slate-100">
+                    <div className="aspect-square overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100">
                       <img
                         src={product.image_url}
                         alt={product.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
-                    <div className="p-5">
-                      <div className="flex items-start justify-between mb-2">
-                        <h3 className="text-lg font-semibold text-slate-900 group-hover:text-slate-700 transition-colors">
+                    <div className="p-2 sm:p-3 lg:p-4">
+                      <div className="mb-1">
+                        <h3 className="text-xs sm:text-sm lg:text-base font-semibold text-slate-900 group-hover:text-slate-700 transition-colors line-clamp-2 leading-tight">
                           {product.name}
                         </h3>
                       </div>
-                      <p className="text-slate-600 text-sm line-clamp-2 mb-3">
+                      <p className="text-slate-600 text-xs line-clamp-2 mb-1.5 sm:mb-2 leading-tight">
                         {product.description}
                       </p>
-                      <div className="flex items-center justify-between">
-                        <span className="text-2xl font-bold text-slate-900">
-                          {product.price !== null ? `NPR ${product.price}` : 'Price on request'}
+                      <div className="flex flex-col gap-1">
+                        <span className="text-xs sm:text-sm lg:text-base font-bold text-slate-900 truncate">
+                          {product.price !== null ? `NPR ${product.price.toLocaleString()}` : 'Price on request'}
                         </span>
                         {product.categories && (
-                          <span className="text-xs px-3 py-1 bg-slate-100 text-slate-700 rounded-full">
+                          <span className="text-xs px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded-full truncate self-start">
                             {product.categories.name}
                           </span>
                         )}
@@ -340,15 +344,15 @@ export default function ProductCatalog({ onAdminAccess }: ProductCatalogProps) {
 
       {selectedProduct && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
+          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-3 sm:p-4 z-50"
           onClick={() => setSelectedProduct(null)}
         >
           <div
             className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="grid md:grid-cols-2 gap-6 p-6">
-              <div className="aspect-square rounded-xl overflow-hidden bg-slate-100">
+            <div className="grid md:grid-cols-2 gap-3 sm:gap-6 p-3 sm:p-6">
+              <div className="aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100">
                 <img
                   src={selectedProduct.image_url}
                   alt={selectedProduct.name}
@@ -357,44 +361,44 @@ export default function ProductCatalog({ onAdminAccess }: ProductCatalogProps) {
               </div>
 
               <div className="flex flex-col">
-                <div className="flex items-start justify-between mb-4">
+                <div className="flex items-start justify-between mb-3 sm:mb-4">
                   <div>
-                    <h2 className="text-3xl font-bold text-slate-900 mb-2">
+                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 mb-2">
                       {selectedProduct.name}
                     </h2>
                     {selectedProduct.categories && (
-                      <span className="inline-block px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm">
+                      <span className="inline-block px-2 sm:px-3 py-1 bg-gradient-to-r from-slate-100 to-slate-200 text-slate-700 rounded-full text-xs sm:text-sm font-medium">
                         {selectedProduct.categories.name}
                       </span>
                     )}
                   </div>
                   <button
                     onClick={() => setSelectedProduct(null)}
-                    className="text-slate-400 hover:text-slate-600 transition-colors"
+                    className="text-slate-400 hover:text-slate-600 transition-colors p-1"
                   >
-                    <X className="w-6 h-6" />
+                    <X className="w-5 h-5 sm:w-6 sm:h-6" />
                   </button>
                 </div>
 
-                <p className="text-slate-600 mb-6 flex-1">{selectedProduct.description}</p>
+                <p className="text-slate-600 mb-4 sm:mb-6 flex-1 text-sm sm:text-base">{selectedProduct.description}</p>
 
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 bg-slate-50 rounded-lg">
-                    <span className="text-slate-600">Price</span>
-                    <span className="text-3xl font-bold text-slate-900">
-                      {selectedProduct.price !== null ? `NPR ${selectedProduct.price}` : 'On request'}
+                <div className="space-y-3 sm:space-y-4">
+                  <div className="flex items-center justify-between p-3 sm:p-4 bg-gradient-to-r from-slate-50 to-slate-100 rounded-lg">
+                    <span className="text-slate-600 text-sm sm:text-base">Price</span>
+                    <span className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900">
+                      {selectedProduct.price !== null ? `NPR ${selectedProduct.price.toLocaleString()}` : 'On request'}
                     </span>
                   </div>
 
                   <button
                     onClick={() => sendWhatsAppMessage(selectedProduct)}
-                    className="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-lg font-medium transition-colors flex items-center justify-center gap-3 shadow-lg hover:shadow-xl"
+                    className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white py-3 sm:py-4 rounded-lg font-medium transition-all flex items-center justify-center gap-2 sm:gap-3 shadow-lg hover:shadow-xl transform hover:scale-105 text-sm sm:text-base"
                   >
-                    <MessageCircle className="w-6 h-6" />
+                    <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
                     {selectedProduct.price !== null ? 'Contact on WhatsApp' : 'Ask for Price on WhatsApp'}
                   </button>
 
-                  <p className="text-center text-sm text-slate-500">
+                  <p className="text-center text-xs sm:text-sm text-slate-500">
                     {selectedProduct.price !== null
                       ? 'Click to send us a message on WhatsApp'
                       : 'Click to inquire about pricing on WhatsApp'}
